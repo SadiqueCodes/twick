@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>como — Night Protection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E7',
+        'on-success-container': '#063D2B',
+        'warning': '#8C4A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#4D2600',
+        'sos': '#BE232A',
+        'on-sos': '#FFFFFF',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#476363',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE9E8',
+        'light-on-secondary-container': '#183535',
+        'light-tertiary': '#9A0015',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BE232A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#AECCCC',
+        'dark-on-secondary': '#183535',
+        'dark-secondary-container': '#324E4E',
+        'dark-on-secondary-container': '#EEF1F0',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#68000B',
+        'dark-tertiary-container': '#BE232A',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#016A6A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[440px] mx-auto bg-light-surface flex flex-col justify-between pb-[96px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header & Safety Readiness Bar -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-12 flex flex-col gap-gutter-12">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-[36px] h-[36px] rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_moon</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">como</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Night safety</span>
+          </div>
+        </div>
+
+        <!-- Visible Microphone Active Indicator -->
+        <span id="mic-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+          <span id="mic-dot" class="inline-block w-[8px] h-[8px] rounded-full bg-light-primary"></span>
+          <span id="mic-status-text" data-design-text-token="label-md">Mic ready</span>
+        </span>
+      </div>
+
+      <!-- Compact Safety Readiness Strip: Mic Permission, GPS/Internet, Battery -->
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <div class="bg-light-surface-container-low rounded-DEFAULT px-gutter-sm py-gutter-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">mic</span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">Mic</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Granted</span>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-low rounded-DEFAULT px-gutter-sm py-gutter-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px] text-success shrink-0" aria-hidden="true">location_on</span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">GPS</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Online</span>
+          </div>
+        </div>
+
+        <div class="bg-warning-container rounded-DEFAULT px-gutter-sm py-gutter-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px] text-on-warning-container shrink-0" aria-hidden="true">battery_alert</span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-warning-container tabular-nums truncate" data-design-text-token="label-md">24%</span>
+            <span class="font-body text-body-sm text-on-warning-container truncate" data-design-text-token="body-sm">Plug in</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-12 flex-1">
+
+      <!-- Battery Warning Banner before starting protection -->
+      <div id="battery-warning" role="note" class="bg-warning-container text-on-warning-container rounded-md px-gutter-12 py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">bolt</span>
+          <span class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">Battery at 24%. Connect a charger before starting overnight protection.</span>
+        </div>
+      </div>
+
+      <!-- Hero Card: Night Protection Status & Start Protection CTA -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_2px_10px_rgba(0,84,84,0.06)] flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="protection-state-pill" class="inline-flex self-start items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+              Scheduled
+            </span>
+            <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+              Night protection
+            </h1>
+            <p id="hero-schedule-summary" class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">
+              12:00 AM – 06:00 AM
+            </p>
+          </div>
+
+          <div id="hero-shield-icon" class="w-[48px] h-[48px] rounded-md bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bedtime</span>
+          </div>
+        </header>
+
+        <!-- Live Mic Analysis Note (Visible when armed) -->
+        <div id="live-listening-panel" hidden class="bg-success-container text-on-success-container rounded-DEFAULT p-gutter-12 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI scream detection active</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Filtering talking, TV, and music</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">LIVE</span>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm">
+          <button id="start-protection-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md py-gutter-12 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99]">
+            <span id="start-btn-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            <span id="start-btn-label" data-design-text-token="label-lg">Start protection</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Protection Schedule Card (Supports midnight-crossing intervals) -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_2px_10px_rgba(0,84,84,0.06)] flex flex-col gap-gutter-12">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Protection schedule</h2>
+          <span id="schedule-duration-badge" class="font-mono text-mono-sm tabular-nums text-light-primary" data-design-text-token="mono-sm">6h • Crosses midnight</span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-12">
+          <!-- Start Time Stepper -->
+          <div class="bg-light-surface-container-low rounded-md p-gutter-12 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Start time</span>
+            <span id="start-time-display" class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">12:00 AM</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="start-minus" aria-label="Move start time earlier by 30 minutes" class="flex-1 h-[36px] rounded-sm bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <button type="button" id="start-plus" aria-label="Move start time later by 30 minutes" class="flex-1 h-[36px] rounded-sm bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- End Time Stepper -->
+          <div class="bg-light-surface-container-low rounded-md p-gutter-12 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">End time</span>
+            <span id="end-time-display" class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">06:00 AM</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="end-minus" aria-label="Move end time earlier by 30 minutes" class="flex-1 h-[36px] rounded-sm bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <button type="button" id="end-plus" aria-label="Move end time later by 30 minutes" class="flex-1 h-[36px] rounded-sm bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scream Detection Toggle Row -->
+        <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md pt-gutter-xs cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Scream detection</span>
+            <span id="scream-toggle-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enabled during schedule</span>
+          </div>
+          <button id="scream-detection-toggle" type="button" role="switch" aria-checked="true" aria-describedby="scream-toggle-desc" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary p-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="scream-toggle-thumb" class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+      <!-- Emergency Contacts Summary Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_2px_10px_rgba(0,84,84,0.06)] flex flex-col gap-gutter-12">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Emergency contacts</h2>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">3 saved</span>
+            </span>
+          </div>
+          <button type="button" id="add-contact-btn" class="inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs min-h-[36px] rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-md">Add</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low rounded-DEFAULT px-gutter-12 py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">call</span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Father</span>
+            </div>
+            <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Primary</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low rounded-DEFAULT px-gutter-12 py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">sms</span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Brother</span>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Secondary</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-low rounded-DEFAULT px-gutter-12 py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">home</span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Neighbour</span>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Third</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Test Scream Detection & Safe Test Mode -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_2px_10px_rgba(0,84,84,0.06)] flex flex-col gap-gutter-12">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Test scream detection</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Never contacts real emergency numbers</p>
+          </div>
+          <button id="test-scream-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-12 py-gutter-sm rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+            <span data-design-text-token="label-md">Test AI</span>
+          </button>
+        </div>
+
+        <!-- Interactive AI Classifier Sandbox (Expanded on click) -->
+        <div id="test-ai-drawer" hidden class="bg-light-surface-container-low rounded-md p-gutter-12 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Tap a sound sample to test classification:</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="sample-sound-btn px-gutter-12 py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high" data-sound="Normal talking" data-distress="false">Talking</button>
+            <button type="button" class="sample-sound-btn px-gutter-12 py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high" data-sound="Laughing" data-distress="false">Laughing</button>
+            <button type="button" class="sample-sound-btn px-gutter-12 py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high" data-sound="TV sounds" data-distress="false">TV / Music</button>
+            <button type="button" class="sample-sound-btn px-gutter-12 py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-sound="Distress scream" data-distress="true">Distress scream</button>
+          </div>
+          <div id="test-ai-result" class="font-mono text-mono-sm text-light-primary pt-gutter-xs" data-design-text-token="mono-sm">
+            Test mode ready — select a sample above.
+          </div>
+        </div>
+
+        <!-- Test Mode Safety Switch -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md pt-gutter-xs cursor-pointer">
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Test mode (safe simulation)</span>
+          <button id="test-mode-toggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary p-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="test-mode-thumb" class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Bottom Docked Manual SOS Control -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 pointer-events-none">
+      <div class="max-w-[440px] mx-auto px-page-margin pb-gutter-md pt-gutter-sm bg-light-surface border-t border-light-outline-variant pointer-events-auto flex items-center gap-gutter-12">
+        <button id="manual-sos-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-12 rounded-full bg-sos text-on-sos font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sos focus-visible:ring-offset-2 active:scale-[0.99]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emergency</span>
+          <span data-design-text-token="label-lg">Manual SOS</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Accidental Alert Cancellation Modal -->
+    <div id="sos-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sos-modal-title" class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-[408px] bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-sos">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">emergency</span>
+          <h2 id="sos-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Emergency alert triggered</h2>
+        </div>
+        <p id="sos-modal-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Sending SCREAMSAFE SMS with your GPS location to 3 contacts and calling Father in <span id="sos-countdown" class="font-mono text-mono-md text-sos tabular-nums">5s</span>.
+        </p>
+        <button id="cancel-sos-btn" type="button" class="w-full min-h-[48px] rounded-DEFAULT bg-light-surface-container-high text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Cancel accidental alert</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var protectionActive = false;
+      var screamEnabled = true;
+      var testModeEnabled = true;
+      var startMinutes = 0;   // 12:00 AM
+      var endMinutes = 360;   // 06:00 AM
+      var sosTimer = null;
+
+      function formatTime(mins) {
+        var total = ((mins % 1440) + 1440) % 1440;
+        var h24 = Math.floor(total / 60);
+        var m = total % 60;
+        var period = h24 >= 12 ? 'PM' : 'AM';
+        var h12 = h24 % 12;
+        if (h12 === 0) h12 = 12;
+        var hStr = h12 < 10 ? '0' + h12 : '' + h12;
+        var mStr = m < 10 ? '0' + m : '' + m;
+        return hStr + ':' + mStr + ' ' + period;
+      }
+
+      function updateScheduleUI() {
+        var sText = formatTime(startMinutes);
+        var eText = formatTime(endMinutes);
+        document.getElementById('start-time-display').textContent = sText;
+        document.getElementById('end-time-display').textContent = eText;
+        document.getElementById('hero-schedule-summary').textContent = sText + ' – ' + eText;
+
+        var diff = endMinutes - startMinutes;
+        var crossesMidnight = diff <= 0;
+        if (crossesMidnight) diff += 1440;
+        var hours = (diff / 60).toFixed(diff % 60 === 0 ? 0 : 1);
+        document.getElementById('schedule-duration-badge').textContent =
+          hours + 'h' + (crossesMidnight ? ' • Crosses midnight' : ' • Same day');
+      }
+
+      document.getElementById('start-minus').addEventListener('click', function () {
+        startMinutes = (startMinutes - 30 + 1440) % 1440;
+        updateScheduleUI();
+      });
+      document.getElementById('start-plus').addEventListener('click', function () {
+        startMinutes = (startMinutes + 30) % 1440;
+        updateScheduleUI();
+      });
+      document.getElementById('end-minus').addEventListener('click', function () {
+        endMinutes = (endMinutes - 30 + 1440) % 1440;
+        updateScheduleUI();
+      });
+      document.getElementById('end-plus').addEventListener('click', function () {
+        endMinutes = (endMinutes + 30) % 1440;
+        updateScheduleUI();
+      });
+
+      var startBtn = document.getElementById('start-protection-btn');
+      var statePill = document.getElementById('protection-state-pill');
+      var livePanel = document.getElementById('live-listening-panel');
+      var micBadge = document.getElementById('mic-status-badge');
+      var micDot = document.getElementById('mic-dot');
+      var micText = document.getElementById('mic-status-text');
+
+      startBtn.addEventListener('click', function () {
+        protectionActive = !protectionActive;
+        if (protectionActive) {
+          statePill.textContent = 'Active now';
+          statePill.className = 'inline-flex self-start items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md';
+          livePanel.hidden = false;
+          document.getElementById('start-btn-icon').textContent = 'stop';
+          document.getElementById('start-btn-label').textContent = 'Stop protection';
+          micBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md';
+          micDot.className = 'inline-block w-[8px] h-[8px] rounded-full bg-success';
+          micText.textContent = 'Mic active';
+        } else {
+          statePill.textContent = 'Scheduled';
+          statePill.className = 'inline-flex self-start items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+          livePanel.hidden = true;
+          document.getElementById('start-btn-icon').textContent = 'play_arrow';
+          document.getElementById('start-btn-label').textContent = 'Start protection';
+          micBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+          micDot.className = 'inline-block w-[8px] h-[8px] rounded-full bg-light-primary';
+          micText.textContent = 'Mic ready';
+        }
+      });
+
+      document.getElementById('scream-detection-toggle').addEventListener('click', function () {
+        screamEnabled = !screamEnabled;
+        this.setAttribute('aria-checked', String(screamEnabled));
+        this.className = screamEnabled
+          ? 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary p-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+          : 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-outline-variant p-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+        document.getElementById('scream-toggle-thumb').className = screamEnabled
+          ? 'pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change'
+          : 'pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change';
+        document.getElementById('scream-toggle-desc').textContent = screamEnabled ? 'Enabled during schedule' : 'Paused';
+      });
+
+      document.getElementById('test-mode-toggle').addEventListener('click', function () {
+        testModeEnabled = !testModeEnabled;
+        this.setAttribute('aria-checked', String(testModeEnabled));
+        this.className = testModeEnabled
+          ? 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary p-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+          : 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-outline-variant p-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+        document.getElementById('test-mode-thumb').className = testModeEnabled
+          ? 'pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change'
+          : 'pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change';
+      });
+
+      document.getElementById('test-scream-btn').addEventListener('click', function () {
+        var drawer = document.getElementById('test-ai-drawer');
+        drawer.hidden = !drawer.hidden;
+      });
+
+      var sampleBtns = document.querySelectorAll('.sample-sound-btn');
+      for (var i = 0; i < sampleBtns.length; i++) {
+        sampleBtns[i].addEventListener('click', function () {
+          var sound = this.getAttribute('data-sound');
+          var isDistress = this.getAttribute('data-distress') === 'true';
+          var out = document.getElementById('test-ai-result');
+          if (isDistress) {
+            out.textContent = 'Detected: Distress scream (96% conf) — Test alert simulated.';
+            out.className = 'font-mono text-mono-sm text-sos pt-gutter-xs';
+          } else {
+            out.textContent = 'Ignored: ' + sound + ' — No emergency triggered.';
+            out.className = 'font-mono text-mono-sm text-success pt-gutter-xs';
+          }
+        });
+      }
+
+      var sosModal = document.getElementById('sos-modal');
+      var sosCountdownEl = document.getElementById('sos-countdown');
+      document.getElementById('manual-sos-btn').addEventListener('click', function () {
+        var secs = 5;
+        sosCountdownEl.textContent = secs + 's';
+        sosModal.hidden = false;
+        clearInterval(sosTimer);
+        sosTimer = setInterval(function () {
+          secs -= 1;
+          if (secs <= 0) {
+            clearInterval(sosTimer);
+            sosCountdownEl.textContent = testModeEnabled ? 'SIMULATED' : 'SENT';
+          } else {
+            sosCountdownEl.textContent = secs + 's';
+          }
+        }, 1000);
+      });
+
+      document.getElementById('cancel-sos-btn').addEventListener('click', function () {
+        clearInterval(sosTimer);
+        sosModal.hidden = true;
+      });
+
+      updateScheduleUI();
+    })();
+  </script>
+
+
+</body></html>
